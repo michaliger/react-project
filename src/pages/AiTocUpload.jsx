@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { UploadCloud, FileSpreadsheet, ArrowRight, Sparkles, Trash2, Download, AlertCircle, AlertTriangle } from 'lucide-react';
+import { UploadCloud, FileSpreadsheet, ArrowRight, Sparkles, Trash2, Download, Edit3, AlertCircle, AlertTriangle } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import api from '../api';
 
@@ -258,6 +258,19 @@ export default function AiTocUpload() {
     XLSX.writeFile(buildWorkbook(series, articles), buildFileName(series));
   };
 
+  // מעבר לטופס העריכה עם הנתונים כבר ממולאים (השמירה לבסיס הנתונים נעשית שם)
+  const goToForm = () => {
+    navigate('/add-series', {
+      state: {
+        aiDraft: {
+          series: { prefixName: series.prefixName, fileName: series.fileName, identifierName: series.identifierName },
+          volume: { volumeNumber: series.volumeNumber, volumeTitle: series.volumeTitle, publicationYear: series.publicationYear },
+          articles
+        }
+      }
+    });
+  };
+
   return (
     <div className="min-h-screen bg-slate-100 p-8 font-sans" dir="rtl">
       <div className="max-w-6xl mx-auto space-y-6">
@@ -384,16 +397,29 @@ export default function AiTocUpload() {
                 </table>
               </div>
 
-              <button
-                onClick={downloadExcel}
-                disabled={!canDownload}
-                className="custom-btn-style mt-5 px-8 py-3 rounded-xl font-black text-lg flex items-center gap-2 disabled:opacity-50"
-              >
-                <Download size={20} />
-                הורדת קובץ אקסל
-              </button>
+              <div className="flex flex-wrap gap-3 mt-5">
+                <button
+                  onClick={downloadExcel}
+                  disabled={!canDownload}
+                  className="custom-btn-style px-8 py-3 rounded-xl font-black text-lg flex items-center gap-2 disabled:opacity-50"
+                >
+                  <Download size={20} />
+                  הורדת קובץ אקסל
+                </button>
+                <button
+                  onClick={goToForm}
+                  className="px-8 py-3 rounded-xl font-black text-lg flex items-center gap-2"
+                  style={{ backgroundColor: '#ffffff', color: '#755303', border: '2px solid #755303', cursor: 'pointer' }}
+                >
+                  <Edit3 size={20} color="#755303" />
+                  המשך לטופס העריכה
+                </button>
+              </div>
               <p className="text-xs text-slate-500 mt-2 flex items-center gap-1">
                 <FileSpreadsheet size={14} /> שם הקובץ שיורד: {buildFileName(series)}
+              </p>
+              <p className="text-xs text-slate-500 mt-1">
+                "המשך לטופס העריכה" פותח את טופס הקטלוג עם כל הנתונים כבר ממולאים, ושם אפשר להשלים פרטים ולשמור ישירות לספרייה.
               </p>
             </div>
           </>

@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import { Plus, Trash2, Users, FileText, Database, CheckCircle2, Link2, Upload, X, UserPlus, Info, MessageSquare } from 'lucide-react'
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams , useLocation } from 'react-router-dom';
 import api from '../api';
 import { useSelector } from 'react-redux';
 
@@ -97,6 +97,41 @@ export default function App() {
   })
 
   const [volumes, setVolumes] = useState([createEmptyVolume(0)])
+    // ===== נתונים שהגיעו מעמוד ה-AI =====
+  const location = useLocation();
+  useEffect(() => {
+    const draft = location.state?.aiDraft;
+    if (!draft) return;
+
+    setSeries(prev => ({
+      ...prev,
+      prefixName: draft.series?.prefixName || '',
+      fileName: draft.series?.fileName || '',
+      identifierName: draft.series?.identifierName || ''
+    }));
+
+    const base = createEmptyVolume(0);
+    const draftArticles = (draft.articles || []).map((a, i) => ({
+      id: Math.random().toString(36).substr(2, 9),
+      autoId: i + 1,
+      authors: [{ titlePrefix: a.titlePrefix || '', firstName: a.firstName || '', lastName: a.lastName || '', role: '' }],
+      startPage: a.startPage || '',
+      section: a.section || '',
+      contentTitle: a.contentTitle || '',
+      generalTopic: '',
+      source: '',
+      linkedArticleId: '',
+      note: a.note || ''
+    }));
+
+    setVolumes([{
+      ...base,
+      volumeNumber: draft.volume?.volumeNumber || '1',
+      volumeTitle: draft.volume?.volumeTitle || '',
+      publicationYear: draft.volume?.publicationYear || '',
+      articles: draftArticles.length > 0 ? draftArticles : base.articles
+    }]);
+  }, []);
 
   useEffect(() => {
     if (editId) {
