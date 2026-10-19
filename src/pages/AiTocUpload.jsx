@@ -4,13 +4,9 @@ import { useSelector } from 'react-redux';
 import { UploadCloud, FileSpreadsheet, ArrowRight, Sparkles, Trash2, Download, Edit3, AlertCircle, AlertTriangle } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import api from '../api';
+import { PREFIX_OPTIONS } from '../utils/catalogModel';
 
-// ===BUILD_START=== (פונקציות עזר - בלי React)
-
-const PREFIX_OPTIONS = [
-  'כתבי עת ותקופונים', 'ספרי זכרון ויובל', 'ספרי קהילות', 'קבצי ישיבות', 'קבצי כוללים',
-  'קבצי קהילות ובתי כנסת', 'הספדים ודרשות', 'קבצים משפחתיים', 'גנוזות וכתבי יד', 'קבצים בודדים', 'עלונים'
-];
+// ===== פונקציות עזר (בלי React) =====
 
 // המבנה זהה לקובץ "אור ישראל (מאנסי)": אותם טאבים, אותן עמודות ובאותו סדר
 const HEADER_COLS = ['מ"ס', 'אופי הכותר', 'שם הכותר', 'שם מזהה', 'פרטי הקובץ', 'שם העורך', 'מקום הוצאה', 'השתייכות', 'סטטוס', 'גליונות חסרים', 'הערות מנהל', 'הוזן ע"י'];
@@ -95,7 +91,6 @@ const mergePages = (results) => {
   return { series, volume, articles: merged };
 };
 
-// ===BUILD_END===
 
 // מקטין תמונות גדולות לפני ההעלאה (מהיר יותר, והקריאה לא נפגעת)
 async function shrinkImage(file) {
@@ -347,16 +342,16 @@ export default function AiTocUpload() {
             <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
               <h2 className="text-lg font-black text-slate-800 mb-3">2. פרטי הקובץ והגליון</h2>
               <div className="grid grid-cols-6 gap-3 text-[12px] font-bold text-slate-700">
-                <div>אופי הכותר
+                <label>אופי הכותר
                   <select className={cellClass} value={series.prefixName} onChange={e => setSeries({ ...series, prefixName: e.target.value })}>
                     {PREFIX_OPTIONS.map(o => <option key={o}>{o}</option>)}
                   </select>
-                </div>
-                <div>שם הכותר (חובה)<input className={cellClass} style={!canDownload ? { borderColor: '#dc2626' } : {}} value={series.fileName} onChange={e => setSeries({ ...series, fileName: e.target.value })} /></div>
-                <div>שם מזהה<input className={cellClass} value={series.identifierName} onChange={e => setSeries({ ...series, identifierName: e.target.value })} /></div>
-                <div>מ"ס גליון<input className={cellClass} value={series.volumeNumber} onChange={e => setSeries({ ...series, volumeNumber: e.target.value })} /></div>
-                <div>שם גליון<input className={cellClass} value={series.volumeTitle} onChange={e => setSeries({ ...series, volumeTitle: e.target.value })} /></div>
-                <div>שנה<input className={cellClass} value={series.publicationYear} onChange={e => setSeries({ ...series, publicationYear: e.target.value })} /></div>
+                </label>
+                <label>שם הכותר (חובה)<input className={cellClass} style={!canDownload ? { borderColor: '#dc2626' } : {}} value={series.fileName} onChange={e => setSeries({ ...series, fileName: e.target.value })} /></label>
+                <label>שם מזהה<input className={cellClass} value={series.identifierName} onChange={e => setSeries({ ...series, identifierName: e.target.value })} /></label>
+                <label>מ"ס גליון<input className={cellClass} value={series.volumeNumber} onChange={e => setSeries({ ...series, volumeNumber: e.target.value })} /></label>
+                <label>שם גליון<input className={cellClass} value={series.volumeTitle} onChange={e => setSeries({ ...series, volumeTitle: e.target.value })} /></label>
+                <label>שנה<input className={cellClass} value={series.publicationYear} onChange={e => setSeries({ ...series, publicationYear: e.target.value })} /></label>
               </div>
               {!canDownload && (
                 <p className="text-xs mt-2" style={{ color: '#b91c1c' }}>יש למלא את שם הכותר כדי שאפשר יהיה להוריד את הקובץ.</p>
