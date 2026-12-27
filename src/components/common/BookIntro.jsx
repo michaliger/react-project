@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import LazyBook from './LazyBook';
 import './BookIntro.css';
 
-const DURATION = 4000;
+const DURATION = 5000;
 const seenIntro = () => { try { return sessionStorage.getItem('introSeen') === '1'; } catch { return false; } };
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

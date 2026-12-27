@@ -102,6 +102,8 @@ export default function Book3D({ width, height, loop = false, onReady }) {
       const rightStack = add(block, faces, book, W / 2, 0, 0);
       const stack = (m, h) => { m.visible = h > 0.001; m.scale.z = Math.max(h, 0.001); m.position.z = -D + h / 2; };
 
+      // closed book: the page block is inset inside the covers and shows only its edges
+      const pageEdges = add(new THREE.BoxGeometry(W - 0.14, H - 0.12, 2 * D), side, book, -W / 2, 0, 0);
       const leaves = [0, 1, 2].map(() => add(new THREE.PlaneGeometry(W, H, SEG, 1), sheet, book, 0, 0, 0.006));
       // כיפוף הדף: הקצה החופשי מתעכב אחרי הכריכה
       const bend = (leaf, p) => {
@@ -125,26 +127,32 @@ export default function Book3D({ width, height, loop = false, onReady }) {
       scene.add(floor);
 
       const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const start = performance.now();
-      const draw = () => {
-        const t = still ? 0 : (performance.now() - start) / 1000;
-        const open = loop ? 1 : ease((t - 0.6) / 1.1);
+      let t = 0, last = null;
+      const draw = (now) => {
+        if (now && !still) {
+          if (last !== null) t += Math.min((now - last) / 1000, 0.05);
+          last = now;
+        }
+        const open = loop ? 1 : ease((t - 1.5) / 1.1);
         pivot.rotation.y = Math.PI * open;
         spine.rotation.y = Math.PI * 1.5 + open * 0.01;
         spine.scale.z = spine.scale.x = 1 - open * 0.75;
         spine.position.z = -D * open;
         stack(leftStack, 2 * D - D * open);
         stack(rightStack, D * open);
+        leftStack.visible = open > 0.02;
+        pageEdges.visible = open <= 0.02;
         leaves.forEach((leaf, i) => {
           const u = ((t - i * 0.8) % 2.4) / 1.5;
           if (loop) bend(leaf, !still && t > i * 0.8 && u <= 1 ? u : 0);
-          else bend(leaf, Math.min(0.96 - i * 0.05, (t - 1.4 - i * 0.28) / 1.1));
+          else bend(leaf, Math.min(0.96 - i * 0.05, (t - 2.4 - i * 0.28) / 1.1));
         });
         book.position.x = (W / 2) * (1 - open);
-        book.rotation.set(-0.42 + Math.sin(t * 0.9) * 0.04, Math.sin(t * 0.6) * 0.1 + (1 - open) * 0.45, 0);
+        book.rotation.set(-0.42 + Math.sin(t * 0.9) * 0.04, Math.sin(t * 0.6) * 0.1 + (1 - open) * 0.12, 0);
         renderer.render(scene, camera);
         if (!still) frame = requestAnimationFrame(draw);
       };
+      renderer.compile(scene, camera);
       draw();
       onReady?.();
 

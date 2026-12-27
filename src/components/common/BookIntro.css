@@ -1,8 +1,10 @@
 .intro { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow: hidden;
   background: radial-gradient(circle, #4a3402 0%, #120c02 72%); }
-.intro-play { animation: introOut .5s 3.5s ease-in forwards; }
-.intro-play .intro-stage { animation: rise .7s ease-out backwards, dive .7s 3.3s ease-in forwards; }
+.intro-play { animation: introOut .5s 4.5s ease-in forwards; }
+.intro-play .intro-stage { animation: rise .7s ease-out both, dive .7s 4.3s ease-in forwards; }
 .intro-skip { position: absolute; bottom: 28px; left: 28px; padding: 8px 22px; color: #f5d878; background: #0000; border: 1px solid #f5d87888; border-radius: 999px; cursor: pointer; }
 @keyframes rise { from { transform: translateY(50px) scale(.7); opacity: 0; } }
 @keyframes dive { to { transform: scale(2.2); } }
 @keyframes introOut { to { opacity: 0; visibility: hidden; } }
+/* nothing is shown until the closed book has been drawn */
+.intro:not(.intro-play) .intro-stage { opacity: 0; }
