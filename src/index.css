@@ -204,3 +204,12 @@ div[style*="position: fixed"] > div {
   opacity: 1 !important;
   backdrop-filter: none !important;
 }
+/* צבעי amber: לא קיימים ב-Tailwind 2 שנטען מה-CDN, לכן מוגדרים כאן */
+.text-amber-300 { color: #fcd34d; } .text-amber-400 { color: #fbbf24; } .text-amber-800 { color: #92400e; }
+.bg-amber-700 { background-color: #b45309; }
+.border-amber-600\/30 { border-color: rgba(217, 119, 6, .3); } .focus\:border-amber-400:focus { border-color: #fbbf24; }
+.from-amber-600 { --tw-gradient-from: #d97706; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent); }
+.via-amber-500 { --tw-gradient-stops: var(--tw-gradient-from), #f59e0b, var(--tw-gradient-to, transparent); }
+.to-amber-700 { --tw-gradient-to: #b45309; }
+.hover\:from-amber-700:hover { --tw-gradient-from: #b45309; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent); }
+.hover\:to-amber-800:hover { --tw-gradient-to: #92400e; }

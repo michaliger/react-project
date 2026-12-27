@@ -3,9 +3,10 @@
 //    אם הקובץ הקיים אצלך הוא src/api.js — החלף אותו.
 //    אם הוא src/api/index.js — החלף את התוכן של אותו קובץ, בלי להזיז אותו.
 import axios from 'axios';
+import { API_URL } from './utils/config';
 
 // ✓ Vite (לא process.env של CRA)
-const baseURL = import.meta.env.VITE_API_URL || 'https://node-project-cvek.onrender.com'||'http://localhost:5000/api' || 'https://node-project-cvek.onrender.com';
+const baseURL = API_URL;
 
 const api = axios.create({ baseURL });
 
