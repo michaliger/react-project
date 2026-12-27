@@ -44,16 +44,16 @@ export default function HomePage() {
               <span className="font-medium text-sm md:text-base">שלום, {currentUser.name || 'משתמש'}</span>
               {currentUser.role === 'admin' && <span className="text-[10px] px-2 py-0.5 rounded font-bold bg-amber-700 text-white">מנהל</span>}
             </div>
-            <button onClick={handleLogout} className="px-5 py-2.5 text-sm md:text-base font-medium rounded-full shadow-lg flex items-center gap-1.5 bg-white/90 text-amber-800">
+            <button onClick={handleLogout} className="hbtn px-5 py-2.5 text-sm md:text-base font-medium rounded-full shadow-lg flex items-center gap-1.5 bg-white/90 text-amber-800">
               <LogOut size={16} /> התנתקות
             </button>
           </>
         ) : (
           <>
-            <Link to="/login" className="px-6 py-2.5 bg-white/20 backdrop-blur-lg hover:bg-white/30 text-white text-sm md:text-base font-medium rounded-full border border-white/40 shadow-lg">
+            <Link to="/login" className="hbtn px-6 py-2.5 bg-white/20 backdrop-blur-lg hover:bg-white/30 text-white text-sm md:text-base font-medium rounded-full border border-white/40 shadow-lg">
               התחברות
             </Link>
-            <Link to="/register" className="px-6 py-2.5 bg-gradient-to-r from-amber-600 to-amber-700 text-white text-sm md:text-base font-bold rounded-full shadow-lg">
+            <Link to="/register" className="hbtn hbtn-gold px-6 py-2.5 bg-gradient-to-r from-amber-600 to-amber-700 text-white text-sm md:text-base font-bold rounded-full shadow-lg">
               הרשמה
             </Link>
           </>
@@ -62,7 +62,7 @@ export default function HomePage() {
 
       {/* כותרת, עיגול התקדמות וכפתור כניסה */}
       <div className="relative h-full flex flex-col items-center justify-center text-center px-6 z-20 gap-6">
-        <div>
+        <div className="rise-1">
           <h1 className="text-6xl md:text-7xl lg:text-8xl font-black text-white drop-shadow-[0_5px_5px_rgba(0,0,0,0.8)] leading-tight" style={{ fontFamily: 'Frank Ruhl Libre, serif' }}>
             מאגר קבצים
           </h1>
@@ -73,7 +73,7 @@ export default function HomePage() {
 
         <button
           onClick={() => navigate('/series')}
-          className="inline-flex items-center gap-4 px-10 py-4 bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 text-white text-xl md:text-2xl font-black rounded-full shadow-[0_10px_25px_rgba(58,42,8,0.6)] transition-transform hover:scale-105"
+          className="hbtn hbtn-gold home-enter rise-3 px-8 py-3 text-base md:text-lg font-bold rounded-lg shadow-lg"
         >
           כניסה לאוסף המלא
         </button>
