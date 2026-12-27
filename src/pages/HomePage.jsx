@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { UserCircle, LogOut } from 'lucide-react';
 import { logoutUser } from '../redux/userSlice';
-import RealBook from '../components/common/RealBook';
+import LazyBook from '../components/common/LazyBook';
 import BookIntro from '../components/common/BookIntro';
 import { loadSeries } from '../utils/seriesCache';
 import { DEFAULT_COVER_IMAGE } from '../utils/config';
@@ -69,7 +69,7 @@ export default function HomePage() {
           <p className="text-amber-400 text-lg md:text-2xl mt-4 font-medium drop-shadow-md">סדרות, גליונות ומאמרים</p>
         </div>
 
-        <RealBook width={Math.min(150, Math.round(window.innerWidth * 0.36))} loop />
+        <LazyBook width={Math.min(420, window.innerWidth - 32)} height={Math.round(Math.min(230, window.innerHeight * 0.28))} loop />
 
         <button
           onClick={() => navigate('/series')}

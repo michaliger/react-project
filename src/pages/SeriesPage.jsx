@@ -12,7 +12,7 @@ import { loadSeries, getCachedSeries, invalidateSeriesCache } from '../utils/ser
 import { smartMatch, seriesMatchesAdvanced, articleMatchesAdvanced, hasAdvanced, EMPTY_ADVANCED } from '../utils/search';
 import InfoModal from '../components/library/InfoModal';
 import AdvancedSearchModal from '../components/library/AdvancedSearchModal';
-import RealBook from '../components/common/RealBook';
+import LazyBook from '../components/common/LazyBook';
 import DeleteSeriesModal from '../components/library/DeleteSeriesModal';
 import LibraryStatusBar from '../components/library/LibraryStatusBar';
 import PdfViewer from '../components/library/PdfViewer';
@@ -262,7 +262,7 @@ export default function LibraryApp() {
   if (loading) {
     return (
       <div className="h-screen flex flex-col items-center justify-center bg-slate-100">
-        <RealBook width={130} loop />
+        <LazyBook width={320} height={220} loop />
         <p className="text-gray-700 text-lg font-bold mt-6">פותחים את הספרייה...</p>
       </div>
     );

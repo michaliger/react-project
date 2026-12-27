@@ -1,16 +1,19 @@
-import { Routes, Route } from 'react-router-dom'
+import { Suspense, lazy } from 'react'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import SeriesPage from './pages/SeriesPage'
 import Login from './pages/Login'
 import Register from './pages/Register'
-import AdminExcelUpload from './pages/AdminExcelUpload';
-import AddNewSeries from './pages/AddNewSeries'
-import AiTocUpload from './pages/AiTocUpload'
+// עמודי הניהול נטענים רק כשנכנסים אליהם
+const AdminExcelUpload = lazy(() => import('./pages/AdminExcelUpload'))
+const AddNewSeries = lazy(() => import('./pages/AddNewSeries'))
+const AiTocUpload = lazy(() => import('./pages/AiTocUpload'))
 
 import ProtectedRoute from './components/ProtectedRoute'
 
 function App() {
   return (
+    <Suspense fallback={<p style={{ textAlign: 'center', padding: 40, color: '#755303' }}>טוען...</p>}>
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/series" element={<SeriesPage />} />
@@ -46,7 +49,9 @@ function App() {
           </ProtectedRoute>
         }
       />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </Suspense>
   )
 }
 
