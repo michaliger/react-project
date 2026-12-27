@@ -139,7 +139,7 @@ export default function Book3D({ width, height, loop = false, onReady }) {
         spine.scale.z = spine.scale.x = 1 - open * 0.75;
         spine.position.z = -D * open;
         stack(leftStack, 2 * D - D * open);
-        stack(rightStack, D * open);
+        stack(rightStack, D * ease((open - 0.75) / 0.25));
         leftStack.visible = open > 0.02;
         pageEdges.visible = open <= 0.02;
         leaves.forEach((leaf, i) => {
