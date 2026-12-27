@@ -211,3 +211,19 @@ div[style*="position: fixed"] > div {
 .from-amber-600, .hover\:from-amber-700:hover { --tw-gradient-from: #8a6410; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent); }
 .via-amber-500 { --tw-gradient-stops: var(--tw-gradient-from), #755303, var(--tw-gradient-to, transparent); }
 .to-amber-700, .to-yellow-600, .hover\:to-amber-800:hover { --tw-gradient-to: #5c4102 !important; }
+
+.home-enter { background: #755303; color: #fff; border: 1px solid #d2b48c; cursor: pointer; }
+.home-enter:hover { background: #5c4102; }
+
+/* ריחוף לכפתורים: עולים מעט, זוהרים, ופס אור חולף עליהם */
+.hbtn { position: relative; overflow: hidden; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.hbtn::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(245, 216, 120, .55), transparent); transition: left .6s; pointer-events: none; }
+.hbtn:hover, .hbtn:focus-visible { transform: translateY(-4px); border-color: #f5d878; box-shadow: 0 10px 28px rgba(232, 199, 102, .45); }
+.hbtn:hover::after, .hbtn:focus-visible::after { left: 130%; }
+.hbtn:active { transform: translateY(-1px); }
+.hbtn-gold:hover, .hbtn-gold:focus-visible { filter: brightness(1.15); }
+.rise-1 { animation: riseIn .9s ease-out both; }
+.rise-3 { animation: riseIn .9s .25s ease-out backwards; }
+@keyframes riseIn { from { opacity: 0; transform: translateY(24px); } }
+@media (prefers-reduced-motion: reduce) { .rise-1, .rise-3 { animation: none; } .hbtn, .hbtn::after { transition: none; } }
