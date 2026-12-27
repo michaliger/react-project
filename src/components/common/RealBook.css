@@ -1,0 +1,23 @@
+.rb-scene { perspective: 1800px; direction: ltr; flex-shrink: 0; }
+.rb-book { position: relative; transform: translateX(25%) rotateX(14deg); transition: transform .8s ease; filter: drop-shadow(0 28px 22px #000b); }
+.rb-book.rb-open { transform: rotateX(20deg); }
+/* ספר בעברית: הופכים את הספרייה במראה, ואת תוכן הדפים הופכים בחזרה */
+.rb-book > div { transform: scaleX(-1); }
+.rb-face { position: absolute; inset: 0; transform: scaleX(-1); }
+.rb-paper { background-color: #f3e7c6;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .05 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.rb-odd { box-shadow: inset 26px 0 30px -18px #3a2a08aa, inset -3px 0 0 #d2b48c; }
+.rb-even { box-shadow: inset -26px 0 30px -18px #3a2a08aa, inset 3px 0 0 #d2b48c; }
+.rb-lines { position: absolute; inset: 11% 12%; opacity: .5;
+  background: repeating-linear-gradient(#0000 0 8px, #5c4102 8px 10px, #0000 10px 14px);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 17px, #0000 17px 21px, #000 21px 30px, #0000 30px 33px);
+  mask: repeating-linear-gradient(90deg, #000 0 17px, #0000 17px 21px, #000 21px 30px, #0000 30px 33px); }
+.rb-cover { background-color: #4a3402;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='l'%3E%3CfeTurbulence baseFrequency='.35' numOctaves='4'/%3E%3CfeDiffuseLighting surfaceScale='2' lighting-color='%23755303'%3E%3CfeDistantLight azimuth='45' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23l)'/%3E%3C/svg%3E");
+  box-shadow: inset 0 0 40px #000a; }
+.rb-cover .rb-face:not(:empty) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; margin: 7%;
+  border: 3px double #e8c766; outline: 1px solid #e8c76688; outline-offset: 5px; color: #f5d878; text-align: center; text-shadow: 0 -1px 0 #000, 0 1px 1px #fff3; }
+.rb-cover strong { font: 900 2.4em/1.15 'Frank Ruhl Libre', serif; }
+/* כריכת העור שמציצה מתחת לדפים כשהספר פתוח */
+.rb-book.rb-open::before { content: ''; position: absolute; inset: -9px -11px -12px; z-index: -1; border-radius: 8px;
+  background: #4a3402; border: 1px solid #8a6410; box-shadow: inset 0 0 0 4px #755303; }

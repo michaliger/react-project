@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import RealBook from './RealBook';
 import './BookIntro.css';
 
-const DURATION = 2550;
+const DURATION = 3600;
 const seenIntro = () => { try { return sessionStorage.getItem('introSeen') === '1'; } catch { return false; } };
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -25,15 +26,7 @@ export default function BookIntro() {
   return (
     <div className="intro">
       <div className="intro-stage" aria-hidden="true">
-        <div className="book">
-          <div className="book-back" />
-          <div className="book-page book-first">סדרות<br />גליונות<br />ומאמרים</div>
-          {[1, 2, 3, 4, 5].map((n) => <div key={n} className="book-page leaf" style={{ '--n': n }} />)}
-          <div className="book-cover">
-            <div className="cover-front"><strong>מאגר קבצים</strong></div>
-            <div className="cover-inside" />
-          </div>
-        </div>
+        <RealBook width={Math.min(260, Math.round(window.innerWidth * 0.42))} />
       </div>
       <button type="button" className="intro-skip" onClick={close} autoFocus>דילוג</button>
     </div>

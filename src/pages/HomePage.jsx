@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { UserCircle, LogOut } from 'lucide-react';
 import { logoutUser } from '../redux/userSlice';
-import FloatingBook from '../components/common/FloatingBook';
+import RealBook from '../components/common/RealBook';
 import BookIntro from '../components/common/BookIntro';
 import { loadSeries } from '../utils/seriesCache';
 import { DEFAULT_COVER_IMAGE } from '../utils/config';
@@ -61,19 +61,19 @@ export default function HomePage() {
       </div>
 
       {/* כותרת, עיגול התקדמות וכפתור כניסה */}
-      <div className="relative h-full flex flex-col items-center justify-center text-center px-6 z-20 gap-8">
+      <div className="relative h-full flex flex-col items-center justify-center text-center px-6 z-20 gap-6">
         <div>
-          <h1 className="text-6xl md:text-7xl lg:text-9xl font-black text-white drop-shadow-[0_5px_5px_rgba(0,0,0,0.8)] leading-tight" style={{ fontFamily: 'Frank Ruhl Libre, serif' }}>
+          <h1 className="text-6xl md:text-7xl lg:text-8xl font-black text-white drop-shadow-[0_5px_5px_rgba(0,0,0,0.8)] leading-tight" style={{ fontFamily: 'Frank Ruhl Libre, serif' }}>
             מאגר קבצים
           </h1>
           <p className="text-amber-400 text-lg md:text-2xl mt-4 font-medium drop-shadow-md">סדרות, גליונות ומאמרים</p>
         </div>
 
-        <FloatingBook />
+        <RealBook width={Math.min(150, Math.round(window.innerWidth * 0.36))} loop />
 
         <button
           onClick={() => navigate('/series')}
-          className="inline-flex items-center gap-4 px-10 py-4 bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 text-white text-xl md:text-2xl font-black rounded-full shadow-[0_10px_25px_rgba(217,119,6,0.4)] transition-transform hover:scale-105"
+          className="inline-flex items-center gap-4 px-10 py-4 bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 text-white text-xl md:text-2xl font-black rounded-full shadow-[0_10px_25px_rgba(58,42,8,0.6)] transition-transform hover:scale-105"
         >
           כניסה לאוסף המלא
         </button>

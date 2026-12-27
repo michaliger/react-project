@@ -1,28 +1,7 @@
 .intro { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow: hidden;
-  background: radial-gradient(circle, #3a2a08 0%, #020617 70%); animation: introOut 0.42s 2.10s ease-in forwards; }
-.intro-stage { perspective: 1600px; animation: dive 0.60s 1.92s cubic-bezier(.6, 0, .9, .4) forwards; }
-.book { --w: min(270px, 42vw); position: relative; width: var(--w); height: calc(var(--w) * 1.4);
-  transform-style: preserve-3d; animation: bookMove 1.32s cubic-bezier(.45, 0, .2, 1) forwards; }
-.book-back, .book-page, .book-cover, .cover-front, .cover-inside { position: absolute; inset: 0; border-radius: 12px 4px 4px 12px; }
-.book-back { inset: -8px; background: #755303; transform: translateZ(-14px); box-shadow: 0 40px 70px #000c, -6px 8px 0 #3a2a08; }
-.book-page { inset: 0 0 0 6px; transform-origin: right center; border: 1px solid #d2b48c;
-  background: repeating-linear-gradient(#0000 0 17px, #7553033d 17px 19px) content-box, #f7f3e8;
-  padding: 26px 22px; box-shadow: inset -18px 0 24px -14px #75530399; }
-.book-first { display: grid; place-content: center; text-align: center; background: #f7f3e8; color: #755303;
-  font: 900 calc(var(--w, 270px) * .11)/1.7 'Frank Ruhl Libre', serif; }
-.leaf { transform: translateZ(calc(var(--n) * 2px)); animation: flip 0.78s calc(0.60s + var(--n) * 0.10s) cubic-bezier(.5, 0, .3, 1) forwards; }
-.book-cover { transform-origin: right center; transform-style: preserve-3d; transform: translateZ(14px);
-  animation: openCover 0.90s 0.36s cubic-bezier(.6, 0, .25, 1) forwards; }
-.cover-front, .cover-inside { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.cover-front { display: grid; place-items: center; text-align: center; padding: 16px; background: linear-gradient(120deg, #92610a, #755303 45%, #3a2a08);
-  border: 2px solid #f59e0b; box-shadow: inset 0 0 0 9px #755303, inset 0 0 0 11px #fbbf24; }
-.cover-front strong { color: #fbbf24; font: 900 calc(var(--w) * .17)/1.25 'Frank Ruhl Libre', serif; text-shadow: 0 2px 3px #000a; }
-.cover-inside { transform: rotateY(180deg); background: #f7f3e8; border: 8px solid #755303; }
-.intro-skip { position: absolute; bottom: 28px; left: 28px; padding: 8px 22px; color: #fff; background: #ffffff1a; border: 1px solid #ffffff66; border-radius: 999px; cursor: pointer; }
-/* בסיום הכפתור והשכבה מפסיקים לחסום לחיצות */
+  background: radial-gradient(circle, #4a3402 0%, #120c02 72%); animation: introOut .5s 3.1s ease-in forwards; }
+.intro-stage { animation: rise .7s ease-out backwards, dive .7s 2.9s ease-in forwards; }
+.intro-skip { position: absolute; bottom: 28px; left: 28px; padding: 8px 22px; color: #f5d878; background: #0000; border: 1px solid #f5d87888; border-radius: 999px; cursor: pointer; }
+@keyframes rise { from { transform: translateY(50px) scale(.7); opacity: 0; } }
+@keyframes dive { to { transform: scale(2.6); } }
 @keyframes introOut { to { opacity: 0; visibility: hidden; } }
-@keyframes dive { to { transform: scale(3.2); } }
-@keyframes bookMove { 0% { transform: translateY(60px) rotateX(35deg) rotateZ(-8deg) scale(.6); opacity: 0; }
-  30% { transform: rotateX(12deg) scale(1); opacity: 1; } 100% { transform: translateX(-50%) rotateX(18deg); } }
-@keyframes openCover { to { transform: translateZ(1px) rotateY(178deg); } }
-@keyframes flip { to { transform: translateZ(calc(var(--n) * 2px)) rotateY(calc(176deg - var(--n) * 7deg)); } }

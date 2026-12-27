@@ -4,7 +4,7 @@ export const authInputClass =
   'w-full px-6 py-5 bg-white/20 border border-white/30 rounded-full text-black placeholder-white/60 focus:outline-none focus:border-amber-400 transition-all text-lg';
 
 const authButtonClass =
-  'w-full py-5 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-black text-xl font-bold rounded-full shadow-xl transition-all hover:scale-105 disabled:opacity-60 disabled:hover:scale-100';
+  'w-full py-5 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white text-xl font-bold rounded-full shadow-xl transition-all hover:scale-105 disabled:opacity-60 disabled:hover:scale-100';
 
 const MESSAGE_COLORS = { success: 'text-green-400', error: 'text-red-400', info: 'text-amber-300' };
 
