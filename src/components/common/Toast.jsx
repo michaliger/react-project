@@ -1,7 +1,7 @@
 import React from 'react';
 import { Info } from 'lucide-react';
 
-const COLORS = { info: '#2563eb', warning: '#8a6410', error: '#dc2626', success: '#755303' };
+const COLORS = { info: '#2563eb', warning: '#d97706', error: '#dc2626', success: '#755303' };
 
 // הודעה קצרה בראש המסך. הצבעים ב-style כדי שה-CSS הכללי לא ידרוס אותם
 export default function Toast({ message, type = 'info' }) {

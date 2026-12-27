@@ -12,7 +12,6 @@ import { loadSeries, getCachedSeries, invalidateSeriesCache } from '../utils/ser
 import { smartMatch, seriesMatchesAdvanced, articleMatchesAdvanced, hasAdvanced, EMPTY_ADVANCED } from '../utils/search';
 import InfoModal from '../components/library/InfoModal';
 import AdvancedSearchModal from '../components/library/AdvancedSearchModal';
-import LazyBook from '../components/common/LazyBook';
 import DeleteSeriesModal from '../components/library/DeleteSeriesModal';
 import LibraryStatusBar from '../components/library/LibraryStatusBar';
 import PdfViewer from '../components/library/PdfViewer';
@@ -262,8 +261,8 @@ export default function LibraryApp() {
   if (loading) {
     return (
       <div className="h-screen flex flex-col items-center justify-center bg-slate-100">
-        <LazyBook width={320} height={220} loop />
-        <p className="text-gray-700 text-lg font-bold mt-6">פותחים את הספרייה...</p>
+        <div className="animate-spin rounded-full h-10 w-10 border-b-4 border-[#755303] mb-4" />
+        <p className="text-gray-700 text-lg font-bold">טוען נתונים למערכת...</p>
       </div>
     );
   }
@@ -451,7 +450,7 @@ export default function LibraryApp() {
       <div className="flex-1 flex overflow-hidden">
 
         {/* צד ימין: חיפוש ורשימה */}
-        <aside className="lib-side border-l border-slate-200 flex flex-col bg-white shrink-0 overflow-hidden shadow-sm z-10" style={{ width: 340, minWidth: 340, maxWidth: 340 }}>
+        <aside className="border-l border-slate-200 flex flex-col bg-white shrink-0 overflow-hidden shadow-sm z-10" style={{ width: 340, minWidth: 340, maxWidth: 340 }}>
           <div className="p-3 border-b border-slate-200 bg-[#f7f3e8] shrink-0">
             {hasUser && (
               <button onClick={() => navigate('/add-series')} className="custom-btn-style w-full mb-2 flex items-center justify-center gap-2 py-2 text-white text-[13px] font-black rounded-lg shadow-sm">
@@ -547,7 +546,7 @@ export default function LibraryApp() {
         </aside>
 
         {/* תוכן ראשי */}
-        <main className="lib-main flex-1 flex flex-col min-w-0 bg-slate-100 overflow-hidden">
+        <main className="flex-1 flex flex-col min-w-0 bg-slate-100 overflow-hidden">
           {selectedSeries ? (
             <>
               <header className="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between shrink-0 shadow-sm">

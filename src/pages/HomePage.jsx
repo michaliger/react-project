@@ -33,14 +33,14 @@ export default function HomePage() {
           if (e.currentTarget.src !== DEFAULT_COVER_IMAGE) e.currentTarget.src = DEFAULT_COVER_IMAGE;
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/20 to-black/50" />
+      <div className="absolute inset-0 bg-black/60" />
 
       {/* סרגל משתמש */}
       <div className="absolute top-6 right-6 left-6 z-30 flex gap-4 items-center">
         {hasUser ? (
           <>
             <div className="flex items-center gap-2 text-white bg-white/10 px-4 py-2 rounded-lg border border-white/20 backdrop-blur-md shadow-lg">
-              <UserCircle size={20} className="text-amber-400" />
+              <UserCircle size={20} className="home-sub" />
               <span className="font-medium text-sm md:text-base">שלום, {currentUser.name || 'משתמש'}</span>
               {currentUser.role === 'admin' && <span className="text-[10px] px-2 py-0.5 rounded font-bold bg-amber-700 text-white">מנהל</span>}
             </div>
@@ -66,7 +66,7 @@ export default function HomePage() {
           <h1 className="text-6xl md:text-7xl lg:text-8xl font-black text-white drop-shadow-[0_5px_5px_rgba(0,0,0,0.8)] leading-tight" style={{ fontFamily: 'Frank Ruhl Libre, serif' }}>
             מאגר קבצים
           </h1>
-          <p className="text-amber-400 text-lg md:text-2xl mt-4 font-medium drop-shadow-md">סדרות, גליונות ומאמרים</p>
+          <p className="home-sub text-lg md:text-2xl mt-4 font-medium drop-shadow-md">סדרות, גליונות ומאמרים</p>
         </div>
 
         <LazyBook width={Math.min(420, window.innerWidth - 32)} height={Math.round(Math.min(230, window.innerHeight * 0.28))} loop />

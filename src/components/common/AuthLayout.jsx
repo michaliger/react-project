@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export const authInputClass = 'auth-input';
 
-const MESSAGE_COLORS = { success: '#166534', error: '#b91c1c', info: '#755303' };
+const MESSAGE_COLORS = { success: '#047857', error: '#b91c1c', info: '#755303' };
 
 // המסגרת המשותפת של הדפים התחברות והרשמה
 export default function AuthLayout({ title, status, submitLabel, onSubmit, busy, footer, children }) {

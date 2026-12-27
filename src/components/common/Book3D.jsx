@@ -22,20 +22,20 @@ const grain = (g, w, h, count, size, colors) => {
 };
 const leather = (title) => texture(720, 1008, (g, w, h) => {
   g.fillStyle = '#5c4102'; g.fillRect(0, 0, w, h);
-  grain(g, w, h, 26000, 4, ['#755303aa', '#3a2a0899', '#8a641055']);
+  grain(g, w, h, 26000, 4, ['#755303', '#3a2801', '#8a6410']);
   if (!title) return;
-  g.strokeStyle = '#e8c766';
+  g.strokeStyle = '#e3d3ad';
   [[34, 10], [56, 3], [92, 2]].forEach(([m, line]) => { g.lineWidth = line; g.strokeRect(m, m, w - 2 * m, h - 2 * m); });
-  g.fillStyle = '#f5d878'; g.textAlign = 'center'; g.direction = 'rtl';
+  g.fillStyle = '#e3d3ad'; g.textAlign = 'center'; g.direction = 'rtl';
   g.shadowColor = '#000'; g.shadowOffsetY = 4; g.shadowBlur = 2;
   g.font = "900 132px 'Frank Ruhl Libre', serif";
   g.fillText('מאגר', w / 2, 420); g.fillText('קבצים', w / 2, 570);
   g.font = '60px serif'; g.fillText('❖', w / 2, 720);
 });
 const paper = () => texture(512, 716, (g, w, h) => {
-  g.fillStyle = '#f3e7c6'; g.fillRect(0, 0, w, h);
-  grain(g, w, h, 9000, 2, ['#c9ae7444', '#ffffff55']);
-  g.fillStyle = '#5c4102aa';
+  g.fillStyle = '#f7f3e8'; g.fillRect(0, 0, w, h);
+  grain(g, w, h, 9000, 2, ['#d2b48c', '#ffffff']);
+  g.fillStyle = '#5c4102';
   for (let y = 70; y < h - 60; y += 22) for (let x = w - 55; x > 60;) {
     const len = 12 + Math.random() * 30;
     g.fillRect(Math.max(55, x - len), y, Math.min(len, x - 55), 6);
@@ -43,8 +43,8 @@ const paper = () => texture(512, 716, (g, w, h) => {
   }
 });
 const edges = () => texture(256, 256, (g, w, h) => {
-  g.fillStyle = '#efe0b8'; g.fillRect(0, 0, w, h);
-  for (let y = 0; y < h; y += 5) { g.fillStyle = y % 10 ? '#b9975a' : '#d2b48c'; g.fillRect(0, y, w, 2); }
+  g.fillStyle = '#efe6d1'; g.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 5) { g.fillStyle = y % 10 ? '#d2b48c' : '#d2b48c'; g.fillRect(0, y, w, 2); }
 });
 
 export default function Book3D({ width, height, loop = false, onReady }) {
@@ -67,8 +67,8 @@ export default function Book3D({ width, height, loop = false, onReady }) {
       const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 100);
       const tan = Math.tan(THREE.MathUtils.degToRad(16));
       camera.position.z = Math.max((W * 2.35) / (2 * tan * camera.aspect), (H * 1.3) / (2 * tan));
-      scene.add(new THREE.HemisphereLight('#fff4d6', '#3a2a08', 1.7));
-      const sun = new THREE.DirectionalLight('#ffedc2', 1.8);
+      scene.add(new THREE.HemisphereLight('#f7f3e8', '#3a2801', 1.7));
+      const sun = new THREE.DirectionalLight('#f7f3e8', 1.8);
       sun.position.set(-3, 4, 6);
       sun.castShadow = true;
       sun.shadow.mapSize.set(1024, 1024);

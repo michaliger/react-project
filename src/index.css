@@ -215,33 +215,19 @@ div[style*="position: fixed"] > div {
 .rise-3 { animation: riseIn .9s .25s ease-out backwards; }
 @keyframes riseIn { from { opacity: 0; transform: translateY(24px); } }
 
-/* עמודי התחברות והרשמה: קרם וחום עדין, כמו בספרייה */
+.home-sub { color: #e3d3ad; }
+/* עמודי התחברות והרשמה */
 .auth-page { min-height: 100vh; display: flex; flex-direction: column; background: #f7f3e8; }
-.auth-bar { height: 48px; display: flex; align-items: center; padding: 0 20px; background: #fff; border-bottom: 1px solid #e3d3ad; }
-.auth-bar a { color: #755303; font-weight: 900; text-decoration: none; }
-.auth-card { width: calc(100% - 32px); max-width: 400px; margin: auto; background: #fff; border: 1px solid #e3d3ad; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(117, 83, 3, .12); }
-.auth-card h2 { margin: 0; padding: 16px; background: #f5eedc; border-bottom: 1px solid #e3d3ad; color: #5c4102; text-align: center; font: 900 26px 'Frank Ruhl Libre', serif; }
+.auth-bar { height: 56px; display: flex; align-items: center; padding: 0 20px; background: #755303; border-bottom: 3px solid #4a3402; }
+.auth-bar a { color: #ffffff; font-weight: 900; font-size: 18px; text-decoration: none; }
+.auth-card { width: calc(100% - 32px); max-width: 400px; margin: auto; background: #ffffff; border: 1px solid #d2b48c; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(117, 83, 3, .18); }
+.auth-card h2 { margin: 0; padding: 16px; background: #755303; color: #ffffff; text-align: center; font-size: 24px; font-weight: 900; }
 .auth-body { padding: 24px; text-align: center; color: #5c4102; font-size: 14px; }
 .auth-body form { display: grid; gap: 12px; }
-.auth-input { width: 100%; padding: 10px 14px; border: 1px solid #e3d3ad; border-radius: 8px; background: #fff; color: #3a2801; font: inherit; }
-.auth-body .site-btn { justify-content: center; padding: 10px; background: #8a6410; }
-.auth-body .site-btn:hover { background: #755303; color: #fff !important; }
+.auth-input { width: 100%; padding: 10px 14px; border: 1px solid #d2b48c; border-radius: 8px; background: #f7f3e8; color: #3a2801; font: inherit; }
+.auth-body .site-btn { justify-content: center; padding: 10px; }
 .auth-body a { color: #755303; font-weight: 900; }
-
-/* ריחוף: פס אור עדין בכפתורים הראשיים, והרמה קלה בכל שאר הכפתורים */
 .site-btn { position: relative; overflow: hidden; }
 .site-btn::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; transform: skewX(-20deg); pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(245, 216, 120, .5), transparent); transition: left .6s; }
+  background: linear-gradient(90deg, transparent, rgba(227, 211, 173, .5), transparent); transition: left .6s; }
 .site-btn:hover::after, .site-btn:focus-visible::after { left: 130%; }
-button:not(.site-btn):not(:disabled) { transition: transform .18s, box-shadow .18s, background-color .18s, filter .18s; }
-button:not(.site-btn):not(:disabled):hover { transform: translateY(-1px); filter: brightness(1.04); box-shadow: 0 4px 12px rgba(117, 83, 3, .18); }
-@media (prefers-reduced-motion: reduce) { .rise-1, .rise-3 { animation: none; } .site-btn { transition: none; } }
-
-/* טלפון: הרשימה למעלה והתוכן מתחתיה */
-@media (max-width: 800px) {
-  div:has(> .lib-side) { flex-direction: column !important; overflow-y: auto !important; }
-  .lib-side { width: 100% !important; min-width: 0 !important; max-width: none !important; height: 55vh; }
-  .lib-main { flex: none !important; min-height: 80vh; }
-  .lib-main div:has(> .bg-slate-300) { flex-direction: column !important; overflow-y: auto !important; }
-  .lib-main div:has(> .bg-slate-300) > * { width: 100% !important; min-width: 0 !important; max-width: none !important; min-height: 260px; }
-}
