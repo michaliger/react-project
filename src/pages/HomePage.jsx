@@ -33,27 +33,27 @@ export default function HomePage() {
           if (e.currentTarget.src !== DEFAULT_COVER_IMAGE) e.currentTarget.src = DEFAULT_COVER_IMAGE;
         }}
       />
-      <div className="absolute inset-0 bg-black/60" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/20 to-black/50" />
 
       {/* סרגל משתמש */}
       <div className="absolute top-6 right-6 left-6 z-30 flex gap-4 items-center">
         {hasUser ? (
           <>
-            <div className="flex items-center gap-2 text-white bg-white/10 px-5 py-2.5 rounded-full border border-white/20 backdrop-blur-md shadow-lg">
+            <div className="flex items-center gap-2 text-white bg-white/10 px-4 py-2 rounded-lg border border-white/20 backdrop-blur-md shadow-lg">
               <UserCircle size={20} className="text-amber-400" />
               <span className="font-medium text-sm md:text-base">שלום, {currentUser.name || 'משתמש'}</span>
               {currentUser.role === 'admin' && <span className="text-[10px] px-2 py-0.5 rounded font-bold bg-amber-700 text-white">מנהל</span>}
             </div>
-            <button onClick={handleLogout} className="hbtn px-5 py-2.5 text-sm md:text-base font-medium rounded-full shadow-lg flex items-center gap-1.5 bg-white/90 text-amber-800">
+            <button onClick={handleLogout} className="site-btn site-btn-light">
               <LogOut size={16} /> התנתקות
             </button>
           </>
         ) : (
           <>
-            <Link to="/login" className="hbtn px-6 py-2.5 bg-white/20 backdrop-blur-lg hover:bg-white/30 text-white text-sm md:text-base font-medium rounded-full border border-white/40 shadow-lg">
+            <Link to="/login" className="site-btn site-btn-light">
               התחברות
             </Link>
-            <Link to="/register" className="hbtn hbtn-gold px-6 py-2.5 bg-gradient-to-r from-amber-600 to-amber-700 text-white text-sm md:text-base font-bold rounded-full shadow-lg">
+            <Link to="/register" className="site-btn">
               הרשמה
             </Link>
           </>
@@ -73,7 +73,7 @@ export default function HomePage() {
 
         <button
           onClick={() => navigate('/series')}
-          className="hbtn hbtn-gold home-enter rise-3 px-8 py-3 text-base md:text-lg font-bold rounded-lg shadow-lg"
+          className="site-btn site-btn-big rise-3"
         >
           כניסה לאוסף המלא
         </button>

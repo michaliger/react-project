@@ -451,7 +451,7 @@ export default function LibraryApp() {
       <div className="flex-1 flex overflow-hidden">
 
         {/* צד ימין: חיפוש ורשימה */}
-        <aside className="border-l border-slate-200 flex flex-col bg-white shrink-0 overflow-hidden shadow-sm z-10" style={{ width: 340, minWidth: 340, maxWidth: 340 }}>
+        <aside className="lib-side border-l border-slate-200 flex flex-col bg-white shrink-0 overflow-hidden shadow-sm z-10" style={{ width: 340, minWidth: 340, maxWidth: 340 }}>
           <div className="p-3 border-b border-slate-200 bg-[#f7f3e8] shrink-0">
             {hasUser && (
               <button onClick={() => navigate('/add-series')} className="custom-btn-style w-full mb-2 flex items-center justify-center gap-2 py-2 text-white text-[13px] font-black rounded-lg shadow-sm">
@@ -547,7 +547,7 @@ export default function LibraryApp() {
         </aside>
 
         {/* תוכן ראשי */}
-        <main className="flex-1 flex flex-col min-w-0 bg-slate-100 overflow-hidden">
+        <main className="lib-main flex-1 flex flex-col min-w-0 bg-slate-100 overflow-hidden">
           {selectedSeries ? (
             <>
               <header className="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between shrink-0 shadow-sm">
